@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>UNKNOWN DNS PANEL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;padding:25px}
+main{max-width:420px;margin:70px auto}
+h1{text-align:center;color:#f02b38;letter-spacing:2px}
+.card{background:#171717;border:1px solid #333;border-radius:18px;padding:24px;margin-top:25px}
+input{width:100%;padding:15px;background:#090909;border:1px solid #444;border-radius:10px;color:white}
+button{width:100%;padding:15px;margin-top:15px;background:#ed2939;border:0;border-radius:10px;color:white;font-weight:bold}
+.hidden{display:none}
+#message{font-size:13px;color:#ff7078;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>UNKNOWN DNS</h1>
+<p style="text-align:center;color:#888">PRIVATE ACCESS · iOS</p>
+
+<section class="card" id="login">
+<h3>Acceso al panel</h3>
+<input id="key" type="password" placeholder="Introduce tu KEY">
+<button onclick="login()">ACCEDER</button>
+<div id="message"></div>
+</section>
+
+<section class="card hidden" id="panel">
+<h3>PANEL PRINCIPAL</h3>
+<p>Estado: <strong id="status">DNS pendiente de configurar</strong></p>
+<p>Bienvenido a UNKNOWN DNS PANEL.</p>
+<button onclick="checkStatus()">ACTUALIZAR ESTADO</button>
+<button onclick="logout()">CERRAR SESIÓN</button>
+</section>
+</main>
+<script>
+async function login(){
+const key=document.getElementById('key').value;
+const msg=document.getElementById('message');
+try{
+const r=await fetch('/api/validate-key',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({key})
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.message);
+document.getElementById('login').classList.add('hidden');
+document.getElementById('panel').classList.remove('hidden');
+checkStatus();
+}catch(e){msg.textContent=e.message||'Error de conexión';}
+}
+async function checkStatus(){
+const r=await fetch('/api/status');
+const d=await r.json();
+document.getElementById('status').textContent=d.message;
+}
+function logout(){
+document.getElementById('panel').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

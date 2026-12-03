@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>PayloadIdentifier</key>
+            <string>com.unknown.dns.settings</string>
+            <key>PayloadUUID</key>
+            <string>9A7D4B20-5E31-4C82-A6F9-1B3D8E7C2054</string>
+            <key>PayloadDisplayName</key>
+            <string>UNKNOWN DNS</string>
+            <key>DNSSettings</key>
+            <dict>
+                <key>DNSProtocol</key>
+                <string>HTTPS</string>
+                <key>ServerURL</key>
+                <string>https://cloudflare-dns.com/dns-query</string>
+            </dict>
+        </dict>
+    </array>
+    <key>PayloadDisplayName</key>
+    <string>UNKNOWN DNS PANEL</string>
+    <key>PayloadIdentifier</key>
+    <string>com.unknown.dns.profile</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>7C5E3A10-9B42-4D81-A6F3-2E8B5C0D7194</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>
